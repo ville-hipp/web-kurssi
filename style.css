@@ -120,6 +120,67 @@ form {
     max-width: 36rem;
 }
 
+/* Kirjatoivelomake: yksi sarake, label kentän yläpuolella. */
+#kirjatoive {
+    display: grid;
+    gap: var(--space-large);
+}
+
+#kirjatoive label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}
+
+#kirjatoive input,
+#kirjatoive textarea {
+    display: block;
+    width: 100%;
+}
+
+#kirjatoive p {
+    margin: 0;
+}
+
+#kirjatoive fieldset {
+    display: grid;
+    gap: var(--space-medium);
+    margin: 0;
+    padding: var(--space-medium);
+    border: 1px solid var(--color-text);
+    border-radius: 0.25rem;
+}
+
+#kirjatoive legend {
+    padding-inline: var(--space-small);
+    font-family: var(--font-heading);
+    font-weight: bold;
+}
+
+/* Virheilmoitukset erottuvat ohjetekstistä. */
+#sahkopostivirhe,
+#kirjavirhe {
+    font-weight: bold;
+}
+
+#sahkopostivirhe {
+    margin-top: 0.25rem;
+}
+
+#kirjatoive [aria-invalid="true"] {
+    border-width: 2px;
+}
+
+/* Painike ei veny koko leveyteen. */
+#kirjatoive button {
+    justify-self: start;
+}
+
+#kirjatoive button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 fieldset {
     min-inline-size: 0;
 }
