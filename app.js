@@ -62,6 +62,13 @@ function alustaKirjavalikoima() {
     const ohjevalikko = document.getElementById("kirjavalikoiman-ohjeet");
     const hakuunLinkki = ohjevalikko.querySelector('a[href="#hakusana"]');
 
+    // HTML:n varasisältö palautetaan, jos kirjojen lataus epäonnistuu.
+    const varasisalto = [...kirjalista.childNodes];
+
+    // Haku ja ohjepainike ovat HTML:ssä piilossa, koska ne toimivat vain JavaScriptillä.
+    hakulomake.hidden = false;
+    document.getElementById("kirjavalikoiman-ohjeet-rivi").hidden = false;
+
     const hintamuoto = new Intl.NumberFormat("fi-FI", {
         style: "currency",
         currency: "EUR"
@@ -219,6 +226,10 @@ function alustaKirjavalikoima() {
                 ? "Lisää kirjoja ei voitu ladata. Kokeile Näytä lisää -painiketta uudelleen."
                 : "Kirjavalikoimaa ei voitu ladata. Yritä uudelleen.";
             uudelleenPainike.hidden = lataaLisaa;
+
+            if (!lataaLisaa) {
+                kirjalista.replaceChildren(...varasisalto);
+            }
         } finally {
             if (!signaali.aborted) {
                 aktiivinenPyynto = null;
@@ -316,7 +327,9 @@ function alustaAsiakastiedot() {
                 ? "Myymälän tietoja ei ole saatavilla."
                 : "Myymälän tiedot ladattu.";
         } catch {
-            tilanne.textContent = "Myymälän tietoja ei voitu ladata. Yritä uudelleen.";
+            tilanne.textContent = tietolista.hidden
+                ? "Myymälän tietoja ei voitu ladata. Yritä uudelleen."
+                : "Ajantasaisia tietoja ei voitu ladata. Alla olevat tiedot voivat olla vanhentuneita.";
             uudelleenPainike.hidden = false;
         } finally {
             tietolista.removeAttribute("aria-busy");
@@ -456,8 +469,8 @@ function alustaKirjatoive() {
         }
     });
 
-    // Ota painike käyttöön, kun lomakkeen käsittely on valmis.
-    document.getElementById("tarkista").disabled = false;
+    // Näytä lomake, kun sen käsittely on valmis. Ilman JavaScriptiä se on piilossa.
+    lomake.hidden = false;
 }
 
 alustaKirjavalikoima();

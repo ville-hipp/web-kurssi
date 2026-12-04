@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kirjatoive</title>
+    <title>Kirjatoive – Antikvariaatti Vanha Sivu</title>
+    <meta name="description" content="Etsitkö tiettyä kirjaa? Jätä kirjatoive Antikvariaatti Vanha Sivulle Ähtärissä, niin kirjakauppias pitää silmät auki.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Antikvariaatti Vanha Sivu">
+    <meta property="og:title" content="Kirjatoive – Antikvariaatti Vanha Sivu">
+    <meta property="og:description" content="Etsitkö tiettyä kirjaa? Jätä kirjatoive Antikvariaatti Vanha Sivulle Ähtärissä, niin kirjakauppias pitää silmät auki.">
+    <meta property="og:url" content="https://ville-hipp.github.io/web-kurssi/contact.html">
+    <meta property="og:image" content="https://ville-hipp.github.io/web-kurssi/images/jakokuva.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Antikvariaatti Vanha Sivun logo: avoin kirja ja teksti Käytettyjä kirjoja Ähtärissä">
+    <meta property="og:locale" content="fi_FI">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
     <header>
-        <img src="images/logo.png"
+        <img src="images/logo.webp"
              alt="Antikvariaatti Vanha Sivu logo"
-             width="320" height="200">
+             width="320" height="213">
         <h1>Antikvariaatti Vanha Sivu</h1>
     </header>
 
@@ -43,9 +57,20 @@
             mutta tietoja ei lähetetä antikvariaatille.
         </p>
 
+        <noscript>
+            <p>
+                Kirjatoiveen tarkistaminen tarvitsee JavaScriptin.
+                Voit kertoa toiveesi myös myymälässämme osoitteessa
+                Ostostie 4, 63700 Ähtäri. Olemme avoinna tiistaista
+                perjantaihin klo 11–17 ja lauantaisin klo 10–14.
+            </p>
+        </noscript>
+
+        <!-- Lomake näytetään vasta, kun app.js toimii. -->
         <form id="kirjatoive"
               aria-describedby="lomakeohje"
-              novalidate>
+              novalidate
+              hidden>
             <div>
                 <label for="sahkoposti">
                     Sähköpostiosoite (pakollinen)
@@ -91,16 +116,9 @@
                           rows="5"></textarea>
             </div>
 
-            <button type="submit" id="tarkista" disabled>
+            <button type="submit" id="tarkista">
                 Tarkista toive
             </button>
-
-            <noscript>
-                <p>
-                    Kirjatoiveen tarkistaminen vaatii
-                    JavaScriptin käyttöönoton.
-                </p>
-            </noscript>
         </form>
 
         <p id="lomaketilanne" role="status"></p>

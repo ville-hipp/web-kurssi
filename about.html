@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tietoja meistä</title>
+    <title>Tietoja meistä – Antikvariaatti Vanha Sivu</title>
+    <meta name="description" content="Antikvariaatti Vanha Sivu on kirjakauppias Erkki Lahden antikvariaatti Ähtärissä. Katso myymälän osoite ja aukioloajat.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Antikvariaatti Vanha Sivu">
+    <meta property="og:title" content="Tietoja meistä – Antikvariaatti Vanha Sivu">
+    <meta property="og:description" content="Antikvariaatti Vanha Sivu on kirjakauppias Erkki Lahden antikvariaatti Ähtärissä. Katso myymälän osoite ja aukioloajat.">
+    <meta property="og:url" content="https://ville-hipp.github.io/web-kurssi/about.html">
+    <meta property="og:image" content="https://ville-hipp.github.io/web-kurssi/images/jakokuva.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Antikvariaatti Vanha Sivun logo: avoin kirja ja teksti Käytettyjä kirjoja Ähtärissä">
+    <meta property="og:locale" content="fi_FI">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
     <header>
-        <img src="images/logo.png"
+        <img src="images/logo.webp"
              alt="Antikvariaatti Vanha Sivu logo"
-             width="320" height="200">
+             width="320" height="213">
         <h1>Antikvariaatti Vanha Sivu</h1>
     </header>
 
@@ -45,13 +59,20 @@
         <section aria-labelledby="myymala-otsikko">
             <h3 id="myymala-otsikko">Myymälän tiedot</h3>
             <p id="asiakastilanne" role="status" tabindex="-1"></p>
-            <dl id="asiakastiedot" hidden></dl>
+            <!-- Varasisältö: app.js korvaa nämä rajapinnan ajantasaisilla tiedoilla. -->
+            <dl id="asiakastiedot">
+                <dt>Yritys</dt>
+                <dd>Antikvariaatti Vanha Sivu</dd>
+                <dt>Yhteyshenkilö</dt>
+                <dd>Erkki Lahti</dd>
+                <dt>Osoite</dt>
+                <dd>Ostostie 4, 63700 Ähtäri</dd>
+                <dt>Aukioloajat</dt>
+                <dd>tiistai–perjantai klo 11–17, lauantai klo 10–14</dd>
+            </dl>
             <button type="button" id="lataa-asiakastiedot-uudelleen" hidden>
                 Yritä uudelleen
             </button>
-            <noscript>
-                <p>Myymälän tietojen lataaminen vaatii JavaScriptin käyttöönoton.</p>
-            </noscript>
         </section>
     </main>
     <footer>

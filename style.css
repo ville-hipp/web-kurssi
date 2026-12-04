@@ -28,6 +28,11 @@
     box-sizing: border-box;
 }
 
+/* hidden-attribuutti piilottaa myös elementit, joille on annettu display-arvo. */
+[hidden] {
+    display: none !important;
+}
+
 body {
     display: flex;
     flex-direction: column;

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivua ei löydy – Antikvariaatti Vanha Sivu</title>
+    <meta name="robots" content="noindex">
+    <!-- 404.html näytetään missä osoitteessa tahansa, joten kaikki polut ovat absoluuttisia. -->
+    <link rel="icon" href="https://ville-hipp.github.io/web-kurssi/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="https://ville-hipp.github.io/web-kurssi/favicon-32.png" sizes="32x32" type="image/png">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --color-page: #f7f3e8;
+            --color-panel: #fffaf0;
+            --color-text: #1f3d2b;
+            --color-accent: #c8902e;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-page: #14251b;
+                --color-panel: #20372a;
+                --color-text: #f7f3e8;
+                --color-accent: #e4b55b;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+            background-color: var(--color-page);
+            color: var(--color-text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 36rem;
+            padding: 2rem;
+            background-color: var(--color-panel);
+            border-top: 3px solid var(--color-accent);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.2;
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 0.15em;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--color-text);
+            outline-offset: 3px;
+        }
+
+        ul {
+            padding-inline-start: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p>Antikvariaatti Vanha Sivu</p>
+        <h1>Tätä sivua ei löydy</h1>
+        <p>
+            Etsimääsi sivua ei ole olemassa. Osoitteessa voi olla
+            kirjoitusvirhe, tai sivu on siirretty.
+        </p>
+        <p>Jatka jollekin näistä sivuista:</p>
+        <ul>
+            <li><a href="https://ville-hipp.github.io/web-kurssi/">Etusivu</a></li>
+            <li><a href="https://ville-hipp.github.io/web-kurssi/listing.html">Kirjavalikoima</a></li>
+            <li><a href="https://ville-hipp.github.io/web-kurssi/contact.html">Jätä kirjatoive</a></li>
+            <li><a href="https://ville-hipp.github.io/web-kurssi/about.html">Tietoja meistä</a></li>
+        </ul>
+    </main>
+</body>
+</html>
