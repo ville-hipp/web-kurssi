@@ -36,3 +36,9 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 
 - Vertaa sivujani tarkistuslistaan ja kerro puuttuvat kohdat
 - Apua rajapintaan yhdistämisessä ja testauksessa
+
+# Tehtävä E5
+
+- AI opasti minua Lighthouse-mittausten tekemisessä ja `performance.md`-raportin laatimisessa
+- AI loi vaadittavat kuvatiedostot
+- Varasisältö ilman JavaScriptiä
