@@ -19,6 +19,7 @@
     <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header>
@@ -53,6 +54,12 @@
         <p>
             <a href="listing.html">Tutustu kirjavalikoimaan</a>
         </p>
+
+        <!-- Uutiset haetaan rajapinnasta. Osio näytetään vasta, kun lataus onnistuu. -->
+        <section id="news" aria-labelledby="uutiset-otsikko" hidden>
+            <h2 id="uutiset-otsikko">Uutiset</h2>
+            <div id="uutislista"></div>
+        </section>
     </main>
     <footer>
         <div class="footer-content">

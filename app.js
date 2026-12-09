@@ -473,6 +473,146 @@ function alustaKirjatoive() {
     lomake.hidden = false;
 }
 
+function muotoilePaivamaara(arvo) {
+    // Rajapinta lähettää päivämäärän muodossa 2026-12-07, näytetään 7.12.2026.
+    const osat = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof arvo === "string" ? arvo : "");
+
+    if (!osat) {
+        return null;
+    }
+
+    const [, vuosi, kuukausi, paiva] = osat;
+    return `${Number(paiva)}.${Number(kuukausi)}.${vuosi}`;
+}
+
+function alustaUutiset() {
+    const uutisosio = document.getElementById("news");
+
+    if (!uutisosio) {
+        return;
+    }
+
+    const uutislista = document.getElementById("uutislista");
+    const luettujenAvain = "vanha-sivu-luetut-uutiset";
+    const naytettavienMaara = 3;
+
+    function lueLuetut() {
+        try {
+            const tallennettu = JSON.parse(localStorage.getItem(luettujenAvain));
+            return new Set(Array.isArray(tallennettu) ? tallennettu : []);
+        } catch {
+            // Uutiset toimivat, vaikka luettuja ei voitu lukea.
+            return new Set();
+        }
+    }
+
+    function tallennaLuettu(id) {
+        const luetut = lueLuetut();
+        luetut.add(id);
+
+        try {
+            localStorage.setItem(luettujenAvain, JSON.stringify([...luetut]));
+        } catch {
+            // Merkintä näkyy, vaikka selain estäisi tallennuksen.
+        }
+    }
+
+    function naytaLuettuna(kortti, painike) {
+        kortti.dataset.read = "true";
+        painike.textContent = "Luettu";
+        painike.setAttribute("aria-disabled", "true");
+    }
+
+    function piirraUutiset(uutiset) {
+        const luetut = lueLuetut();
+        const kortit = document.createDocumentFragment();
+
+        uutiset.forEach((uutinen, indeksi) => {
+            const id = String(uutinen.id);
+            const kortti = document.createElement("article");
+            kortti.dataset.id = id;
+
+            // Otsikko ja teksti näytetään täsmälleen sellaisinaan.
+            const otsikko = document.createElement("h3");
+            otsikko.id = `uutisotsikko-${indeksi + 1}`;
+            otsikko.textContent = typeof uutinen.title === "string" ? uutinen.title : "";
+
+            const paivays = document.createElement("p");
+            const muotoiltu = muotoilePaivamaara(uutinen.date);
+
+            if (muotoiltu) {
+                const aika = document.createElement("time");
+                aika.dateTime = uutinen.date;
+                aika.textContent = muotoiltu;
+                paivays.append(aika);
+            }
+
+            const teksti = document.createElement("p");
+            teksti.textContent = typeof uutinen.text === "string" ? uutinen.text : "";
+
+            const painike = document.createElement("button");
+            painike.type = "button";
+            painike.textContent = "Merkitse luetuksi";
+            painike.setAttribute("aria-describedby", otsikko.id);
+
+            painike.addEventListener("click", function () {
+                if (kortti.dataset.read === "true") {
+                    return;
+                }
+
+                naytaLuettuna(kortti, painike);
+                tallennaLuettu(id);
+            });
+
+            if (luetut.has(id)) {
+                naytaLuettuna(kortti, painike);
+            }
+
+            kortti.append(paivays, otsikko, teksti, painike);
+            kortit.append(kortti);
+        });
+
+        uutislista.replaceChildren(kortit);
+    }
+
+    async function lataaUutiset() {
+        const osoite = rajapinnanOsoite("news");
+
+        // Testausta varten: index.html?simulate=new tai ?simulate=500.
+        const simulointi = new URLSearchParams(location.search).get("simulate");
+
+        if (simulointi) {
+            osoite.searchParams.set("simulate", simulointi);
+        }
+
+        try {
+            const vastaus = await haeJson(osoite, () => {});
+
+            if (!Array.isArray(vastaus?.items)) {
+                throw new Error("Rajapinnan vastauksesta puuttuu uutislista.");
+            }
+
+            // Rajapinta palauttaa uusimman uutisen ensin.
+            const uutiset = vastaus.items
+                .filter(uutinen => uutinen && uutinen.id != null)
+                .slice(0, naytettavienMaara);
+
+            if (uutiset.length === 0) {
+                return;
+            }
+
+            piirraUutiset(uutiset);
+            uutisosio.hidden = false;
+        } catch {
+            // Uutispalvelun vika ei vaikuta muuhun etusivuun: osio jää piiloon.
+            uutisosio.hidden = true;
+        }
+    }
+
+    lataaUutiset();
+}
+
 alustaKirjavalikoima();
 alustaAsiakastiedot();
 alustaKirjatoive();
+alustaUutiset();

@@ -42,3 +42,7 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 - AI opasti minua Lighthouse-mittausten tekemisessä ja `performance.md`-raportin laatimisessa
 - AI loi vaadittavat kuvatiedostot
 - Varasisältö ilman JavaScriptiä
+
+# Live-tehtävä
+
+- AI kertoi mitä muutoksia sivustoni vaatii saadakseni uutiset etusivulle
