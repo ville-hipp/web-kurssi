@@ -46,3 +46,4 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 # Live-tehtävä
 
 - AI kertoi mitä muutoksia sivustoni vaatii saadakseni uutiset etusivulle
+- Opin muotoilemaan päivämääriä ja säilyttämään käyttäjän valinnat sivulatausten välillä

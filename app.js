@@ -576,17 +576,8 @@ function alustaUutiset() {
     }
 
     async function lataaUutiset() {
-        const osoite = rajapinnanOsoite("news");
-
-        // Testausta varten: index.html?simulate=new tai ?simulate=500.
-        const simulointi = new URLSearchParams(location.search).get("simulate");
-
-        if (simulointi) {
-            osoite.searchParams.set("simulate", simulointi);
-        }
-
         try {
-            const vastaus = await haeJson(osoite, () => {});
+            const vastaus = await haeJson(rajapinnanOsoite("news"), () => {});
 
             if (!Array.isArray(vastaus?.items)) {
                 throw new Error("Rajapinnan vastauksesta puuttuu uutislista.");

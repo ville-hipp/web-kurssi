@@ -5,6 +5,8 @@
     --color-panel: #fffaf0;
     --color-text: #1f3d2b;
     --color-accent: #c8902e;
+    /* Himmeä teksti: kontrasti taustoja vasten vähintään 4,5:1. */
+    --color-muted: #55695d;
     --font-heading: Georgia, "Times New Roman", serif;
     --font-body: Arial, Helvetica, sans-serif;
     --space-small: 0.5rem;
@@ -21,6 +23,7 @@
         --color-panel: #20372a;
         --color-text: #f7f3e8;
         --color-accent: #e4b55b;
+        --color-muted: #a7b3aa;
     }
 }
 
@@ -244,6 +247,64 @@ button, input[type="submit"] {
         inset: auto;
         margin: var(--space-small) 0;
     }
+}
+
+/* Etusivun uutiset: lukemattomat korostettuina kortteina. */
+#news {
+    margin-top: var(--space-section);
+}
+
+#uutislista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-medium);
+}
+
+#uutislista article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-small);
+    padding: var(--space-medium);
+    border: 1px solid var(--color-text);
+    border-left: 6px solid var(--color-accent);
+    border-radius: 0.25rem;
+    background-color: var(--color-panel);
+}
+
+#uutislista article > * {
+    margin: 0;
+}
+
+#uutislista h3 {
+    font-size: 1.25rem;
+}
+
+#uutislista time {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Painike asettuu kortin alareunaan, vaikka tekstien pituus vaihtelee. */
+#uutislista button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* Luettu uutinen himmenee mutta jää näkyviin. Väri vaihdetaan opacityn sijaan,
+   jotta tekstin kontrasti täyttää yhä WCAG 1.4.3 -vaatimuksen. */
+#uutislista [data-read="true"] {
+    border-color: var(--color-muted);
+    border-style: dashed;
+    border-left-style: solid;
+    background-color: var(--color-page);
+    color: var(--color-muted);
+}
+
+#uutislista [data-read="true"] button {
+    border-color: var(--color-muted);
+    background-color: transparent;
+    color: var(--color-muted);
+    cursor: default;
 }
 
 body > footer {
