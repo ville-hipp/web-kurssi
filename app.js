@@ -258,6 +258,16 @@ function alustaKirjavalikoima() {
         hakukentta.focus();
     });
 
+    // Ohjevalikko sulkeutuu, kun fokus siirtyy sen ulkopuolelle. Muuten auki
+    // jäänyt valikko peittää hakukentän, kun sivua selataan Tab-näppäimellä.
+    ohjevalikko.addEventListener("focusout", function (tapahtuma) {
+        const uusiKohde = tapahtuma.relatedTarget;
+
+        if (uusiKohde && !ohjevalikko.contains(uusiKohde)) {
+            ohjevalikko.hidePopover?.();
+        }
+    });
+
     lataaKirjoja();
 }
 
