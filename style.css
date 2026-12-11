@@ -74,6 +74,23 @@ a {
     outline-offset: 3px;
 }
 
+/* Ohituslinkki on piilossa ruudun yläpuolella ja tulee näkyviin,
+   kun siihen siirrytään näppäimistöllä. */
+.skip {
+    position: absolute;
+    top: -10rem;
+    left: max(var(--space-medium), calc((100% - var(--content-width)) / 2));
+    z-index: 1;
+    padding: var(--space-small) var(--space-medium);
+    border: 2px solid var(--color-text);
+    background-color: var(--color-panel);
+    color: var(--color-text);
+}
+
+.skip:focus {
+    top: var(--space-medium);
+}
+
 body > header, body > nav, body > footer {
     background-color: var(--color-panel);
     padding-inline: max(var(--space-medium), calc((100% - var(--content-width)) / 2));
