@@ -562,8 +562,12 @@ function alustaUutiset() {
 
             const painike = document.createElement("button");
             painike.type = "button";
+            painike.id = `uutispainike-${indeksi + 1}`;
             painike.textContent = "Merkitse luetuksi";
-            painike.setAttribute("aria-describedby", otsikko.id);
+            // Nimi on painikkeen oma teksti ja uutisen otsikko, esim. "Merkitse
+            // luetuksi Kirjaviikko". Näin painikkeet erottuvat toisistaan myös
+            // ruudunlukijan painikelistassa, ja nimi päivittyy tekstin mukana.
+            painike.setAttribute("aria-labelledby", `${painike.id} ${otsikko.id}`);
 
             painike.addEventListener("click", function () {
                 if (kortti.dataset.read === "true") {
