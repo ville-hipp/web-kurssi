@@ -47,3 +47,8 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 
 - AI kertoi mitä muutoksia sivustoni vaatii saadakseni uutiset etusivulle
 - Opin muotoilemaan päivämääriä ja säilyttämään käyttäjän valinnat sivulatausten välillä
+
+# Tehtävä E6
+
+- AI vertasi sivustoani E6-tarkistuslistaan ja kertoi puuttuvat kohdat
+- AI teki saavutettavuustarkistuksieni löydösten perusteella viisi korjausta yksi kerrallaan. Tarkistin jokaisen muutoksen ja tein commitit itse.
