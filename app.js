@@ -578,7 +578,9 @@ function alustaUutiset() {
                 naytaLuettuna(kortti, painike);
             }
 
-            kortti.append(paivays, otsikko, teksti, painike);
+            // Otsikko ennen päivämäärää, jotta ruudunlukija lukee päivämäärän
+            // oman uutisensa kohdalla eikä edellisen uutisen lopussa.
+            kortti.append(otsikko, paivays, teksti, painike);
             kortit.append(kortti);
         });
 
