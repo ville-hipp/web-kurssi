@@ -52,3 +52,4 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 
 - AI vertasi sivustoani E6-tarkistuslistaan ja kertoi puuttuvat kohdat
 - AI teki saavutettavuustarkistuksieni löydösten perusteella viisi korjausta yksi kerrallaan. Tarkistin jokaisen muutoksen ja tein commitit itse.
+- Tein vertaistestit itse. AI opasti testien vaiheet, kirjasi havaintoni peer-raportteihin ja ehdotti löydösten muotoilua ja vakavuuksia, jotka hyväksyin tai muutin.
