@@ -145,6 +145,15 @@ form {
     max-width: 36rem;
 }
 
+/* Kirjavalikoiman järjestysvalinta omalla rivillään hakukentän alla. */
+#jarjestysvalinta {
+    margin-top: var(--space-small);
+}
+
+#jarjestysvalinta label {
+    margin-inline-end: var(--space-small);
+}
+
 /* Kirjatoivelomake: yksi sarake, label kentän yläpuolella. */
 #kirjatoive {
     display: grid;

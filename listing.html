@@ -64,6 +64,7 @@
         </p>
         <div id="kirjavalikoiman-ohjeet" popover>
             <p>Hakusanaksi riittää osa kirjan tai kirjailijan nimestä.</p>
+            <p>Järjestä-valinnalla saat halvimmat kirjat ensin.</p>
             <ul>
                 <li><a href="#hakusana">Siirry kirjahakuun</a></li>
                 <li><a href="contact.html">Jätä kirjatoive</a></li>
@@ -79,6 +80,14 @@
                    name="hakusana"
                    placeholder="Esimerkiksi järvi tai Ylönen">
             <button type="submit">Hae</button>
+
+            <div id="jarjestysvalinta">
+                <label for="jarjestys">Järjestä</label>
+                <select id="jarjestys" name="jarjestys">
+                    <option value="">Nimen mukaan (A–Ö)</option>
+                    <option value="price">Hinnan mukaan, halvin ensin</option>
+                </select>
+            </div>
         </form>
 
         <p id="hakutilanne" role="status" tabindex="-1"></p>

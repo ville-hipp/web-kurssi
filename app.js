@@ -54,6 +54,7 @@ function alustaKirjavalikoima() {
     }
 
     const hakukentta = document.getElementById("hakusana");
+    const jarjestysvalinta = document.getElementById("jarjestys");
     const kirjalista = document.getElementById("kirjalista");
     const hakutilanne = document.getElementById("hakutilanne");
     const eiTuloksia = document.getElementById("ei-tuloksia");
@@ -75,6 +76,9 @@ function alustaKirjavalikoima() {
     });
 
     let hakusana = "";
+    // Rajapinnan oletusjärjestys on kirjan nimen mukainen. Lajittelu hinnan
+    // mukaan onnistuu vain nousevasti (sort=price).
+    let jarjestys = jarjestysvalinta.value;
     let seuraavaSivu = null;
     let naytetty = 0;
     let aktiivinenPyynto = null;
@@ -179,6 +183,11 @@ function alustaKirjavalikoima() {
             osoite.searchParams.set("q", hakusana);
         }
 
+        // Järjestys pysyy samana myös Näytä lisää -latauksissa.
+        if (jarjestys) {
+            osoite.searchParams.set("sort", jarjestys);
+        }
+
         const latausviesti = lataaLisaa
             ? "Ladataan lisää kirjoja…"
             : "Ladataan kirjavalikoimaa…";
@@ -239,7 +248,10 @@ function alustaKirjavalikoima() {
                 const maara = !haku && Number.isInteger(sivu.total) && sivu.total >= naytetty
                     ? `${naytetty} / ${sivu.total}`
                     : naytetty;
-                hakutilanne.textContent = `Näytetään ${maara} kirjaa.`;
+                const jarjestysteksti = jarjestys === "price"
+                    ? " hinnan mukaan halvimmasta alkaen"
+                    : " nimen mukaan";
+                hakutilanne.textContent = `Näytetään ${maara} kirjaa${jarjestysteksti}.`;
 
                 if (lisaaPainike.hidden) {
                     hakutilanne.textContent += " Kaikki tulokset on näytetty.";
@@ -274,6 +286,13 @@ function alustaKirjavalikoima() {
     hakulomake.addEventListener("submit", function (tapahtuma) {
         tapahtuma.preventDefault();
         hakusana = hakukentta.value.trim();
+        lataaKirjoja();
+    });
+
+    // Lista päivittyy heti, kun järjestys vaihtuu. Haku säilyy ennallaan, ja
+    // kohdistus jää valintaan, joten tilaviesti kertoo uuden järjestyksen.
+    jarjestysvalinta.addEventListener("change", function () {
+        jarjestys = jarjestysvalinta.value;
         lataaKirjoja();
     });
 
