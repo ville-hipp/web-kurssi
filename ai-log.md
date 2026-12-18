@@ -53,3 +53,11 @@ A: Lisättiin `<main>` osiot, sekä kirjaluettelo ja kirjatoive-lomakkeet
 - AI vertasi sivustoani E6-tarkistuslistaan ja kertoi puuttuvat kohdat
 - AI teki saavutettavuustarkistuksieni löydösten perusteella viisi korjausta yksi kerrallaan. Tarkistin jokaisen muutoksen ja tein commitit itse.
 - Tein vertaistestit itse. AI opasti testien vaiheet, kirjasi havaintoni peer-raportteihin ja ehdotti löydösten muotoilua ja vakavuuksia, jotka hyväksyin tai muutin.
+
+# Lopputyö (final)
+
+- AI suunnitteli kanssani lopputyön vaiheet: ensin vastaus käyttäjäpalautteeseen handover.md:ssä, sitten asiakkaan muutospyyntö, kukin muutos omana committinaan.
+- AI tarkisti testaajan raportoiman Lisätiedot-kentän asetteluvian nykyisestä versiosta. Kun muistin testin koskeneen e4-versiota, AI vahvisti Git-historiasta, että vika oli korjattu jo 2.12., ja kirjasimme sen handoveriin korjatuksi.
+- AI toteutti muutospyynnön kahdessa osassa: kuntojen sanat haetaan asiakastiedoista ja kirjat voi lajitella hinnan mukaan. AI testasi rajapinnan ensin ja huomasi, että se lajittelee vain halvimmasta alkaen ja että oletusjärjestys on nimen mukainen.
+- AI kirjoitti handover.md- ja README.md-luonnokset. Tarkistin muutokset, päätin mitä handoveriin kirjataan ja tein commitit itse.
+- AI tarkisti julkaistun sivuston ennen final-tagia.
