@@ -74,21 +74,51 @@ function alustaKirjavalikoima() {
         currency: "EUR"
     });
 
-    // Rajapinnan kuntoluokitus asteikolla 1–5.
-    const kuntoluokat = new Map([
-        [1, "Huono"],
-        [2, "Kulunut"],
-        [3, "Kohtalainen"],
-        [4, "Hyvä"],
-        [5, "Kuin uusi"]
-    ]);
-
     let hakusana = "";
     let seuraavaSivu = null;
     let naytetty = 0;
     let aktiivinenPyynto = null;
+    let kuntosanojenHaku = null;
 
-    function lisaaKirjakortit(kirjat) {
+    // Kuntoluokkien sanat (1–5) tulevat asiakastiedoista, joten antikvariaatti
+    // voi muuttaa niitä ilman muutoksia sivuston koodiin.
+    async function haeKuntosanat() {
+        try {
+            const asiakas = await haeJson(rajapinnanOsoite("customer"), () => {});
+            const sanat = new Map();
+
+            for (const [luokka, sana] of Object.entries(asiakas?.conditions ?? {})) {
+                const teksti = rajapinnanTeksti(sana);
+
+                if (teksti) {
+                    sanat.set(Number(luokka), teksti);
+                }
+            }
+
+            return sanat;
+        } catch {
+            // Kirjat näytetään silti. Seuraava lataus yrittää hakea sanat uudelleen.
+            kuntosanojenHaku = null;
+            return new Map();
+        }
+    }
+
+    // Sanat haetaan kerran ja jaetaan kaikille latauksille.
+    function kuntosanat() {
+        kuntosanojenHaku ??= haeKuntosanat();
+        return kuntosanojenHaku;
+    }
+
+    function kuntoTekstina(kunto, sanat) {
+        if (sanat.has(kunto)) {
+            return sanat.get(kunto);
+        }
+
+        // Jos sanoja ei saatu, näytetään luokka numerona asteikolla 1–5.
+        return Number.isInteger(kunto) ? `${kunto}/5` : "Ei ilmoitettu";
+    }
+
+    function lisaaKirjakortit(kirjat, sanat) {
         const kortit = document.createDocumentFragment();
         let ensimmainenOtsikko = null;
 
@@ -104,8 +134,7 @@ function alustaKirjavalikoima() {
             tekija.textContent = `Kirjailija: ${kirjailija}`;
 
             const kuntotieto = document.createElement("p");
-            const kunto = kuntoluokat.get(kirja.condition) ?? "Ei ilmoitettu";
-            kuntotieto.textContent = `Kunto: ${kunto}`;
+            kuntotieto.textContent = `Kunto: ${kuntoTekstina(kirja.condition, sanat)}`;
 
             const hintatieto = document.createElement("p");
             const hinta = Number.isFinite(kirja.price)
@@ -188,11 +217,14 @@ function alustaKirjavalikoima() {
                 kursori = sivu.next ?? null;
             } while (kirjat.length === 0 && kursori !== null);
 
+            const sanat = await kuntosanat();
+            signaali.throwIfAborted();
+
             const siirraKohdistus = lataaLisaa && (
                 document.activeElement === lisaaPainike ||
                 document.activeElement === document.body
             );
-            const ensimmainenOtsikko = lisaaKirjakortit(kirjat);
+            const ensimmainenOtsikko = lisaaKirjakortit(kirjat, sanat);
 
             seuraavaSivu = kursori;
             naytetty += kirjat.length;
@@ -268,6 +300,8 @@ function alustaKirjavalikoima() {
         }
     });
 
+    // Kuntosanat haetaan samaan aikaan ensimmäisten kirjojen kanssa.
+    kuntosanat();
     lataaKirjoja();
 }
 
